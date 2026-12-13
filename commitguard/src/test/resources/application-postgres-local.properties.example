@@ -1,0 +1,14 @@
+# Optional Local PostgreSQL Test Profile Configuration
+# Use this when running integration tests against an external local PostgreSQL instance
+# instead of Embedded Postgres (for example, when Docker/Testcontainers is not available).
+#
+# Example:
+#   psql -U postgres -c "CREATE DATABASE commitguard_test;"
+#   mvn test -Dspring.profiles.active=postgres-local
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/commitguard_test
+spring.datasource.username=commitguard
+spring.datasource.password=change_me_local_password
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.flyway.enabled=true
+spring.jpa.hibernate.ddl-auto=validate
